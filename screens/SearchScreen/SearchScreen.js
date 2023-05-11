@@ -28,12 +28,12 @@ const CancelText = styled.Text`
 `;
 
 export default memo(function SearchScreen() {
-  const { fetchCoins, isLoading, setIsLoading, coins } = useContext(CoinsList);
+  const { isLoading, coins } = useContext(CoinsList);
   const ref = useRef(null);
+  const navigate = useNavigation();
   const [filteredData, setFilteredData] = useState([]);
   const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigation();
 
   const onChangeSearch = (query) => setSearchQuery(query);
 

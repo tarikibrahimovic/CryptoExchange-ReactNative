@@ -1,21 +1,23 @@
 import React from "react";
 import { useState } from "react";
-import { View, SafeAreaView, ScrollView, Platform } from "react-native";
+import {
+  View,
+  SafeAreaView,
+  ScrollView,
+  Platform,
+  KeyboardAvoidingView,
+} from "react-native";
 import { Button } from "react-native-paper";
 import { SvgXml } from "react-native-svg";
 import logo from "../../assets/logo.js";
 import styled from "styled-components";
 import { TextInput } from "react-native-paper";
 
-const CustomSafeArea = styled(SafeAreaView)`
-  flex: 1;
-`;
-
 const InputSection = styled.View`
   margin: 0 10px;
   margin-top: 20px;
   padding: 10px;
-  background-color: #29313C;
+  background-color: #29313c;
   border-radius: 10px;
   gap: 15px;
 `;
@@ -63,28 +65,24 @@ const ForgotPassword = styled.Text`
 `;
 
 const ErrorText = styled.Text`
-    font-size: 16px;
-    color: red;
-    font-weight: bold;
-    text-align: center;
-    margin: 5px 0;
-    ${Platform.OS === "ios" ? "Helvetica" : "Roboto"}
-    `;
+  font-size: 16px;
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  margin: 5px 0;
+  ${Platform.OS === "ios" ? "Helvetica" : "Roboto"}
+`;
 
 const validateEmail = (email) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-  };
-  
-  const validatePassword = (password) => {
-    return password.length >= 8;
-  };
-  
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(email);
+};
 
-
+const validatePassword = (password) => {
+  return password.length >= 8;
+};
 
 export default function LoginScreen() {
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -93,9 +91,9 @@ export default function LoginScreen() {
   const handleLogin = () => {
     console.log("pokrenulo se");
     if (!validateEmail(email)) {
-        setErrors("invalid email");
+      setErrors("invalid email");
     } else if (!validatePassword(password)) {
-        setErrors("invalid password");
+      setErrors("invalid password");
     } else {
       // handle successful login
       console.log("success");
@@ -103,7 +101,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <CustomSafeArea>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
       <ScrollView>
         <LogoSection>
           <SvgXml xml={logo()} height="250" color="white" />
@@ -112,7 +110,7 @@ export default function LoginScreen() {
         <InputSection>
           <LoginText>Login</LoginText>
           <Line></Line>
-            {errors ? <ErrorText>{errors}</ErrorText> : null}
+          {errors ? <ErrorText>{errors}</ErrorText> : null}
           <View>
             <Label>Email</Label>
             <TextInput
@@ -159,6 +157,6 @@ export default function LoginScreen() {
           </View>
         </InputSection>
       </ScrollView>
-    </CustomSafeArea>
+    </KeyboardAvoidingView>
   );
 }
