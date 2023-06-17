@@ -92,7 +92,7 @@ export default function LoginScreen() {
 
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+    <KeyboardAvoidingView behavior="padding">
       <ScrollView>
         <LogoSection>
           <SvgXml xml={logo()} height="250" color="white" />
@@ -144,7 +144,20 @@ export default function LoginScreen() {
             </Button>
           </View>
           <View>
-            <ForgotPassword>Forgot Password?</ForgotPassword>
+            <Button
+              mode="contained"
+              buttonColor="#FCD434"
+              textColor="#1F2630"
+            >
+              Login with Google
+            </Button>
+          </View>
+          <View>
+            <ForgotPassword
+            onPress={() =>
+              navigation.navigate("HomeStack", { screen: "Email" })
+            }
+            >Forgot Password?</ForgotPassword>
           </View>
           <Line />
           <View>
